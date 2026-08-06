@@ -1,4 +1,4 @@
-# TailorLink MBA Final-Year Project
+# TailorLink
 
 An interactive U.S. market report and local full-stack prototype for a vendor-first clothing repair and alteration platform.
 

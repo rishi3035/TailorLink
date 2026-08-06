@@ -1,0 +1,13 @@
+{
+  "name": "tailorlink-mba-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vendor-first clothing aftercare venture report and full-stack MBA project prototype.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

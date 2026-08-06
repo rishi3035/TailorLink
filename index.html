@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TailorLink - a vendor-first clothing repair and alteration platform for the United States."
+    />
+    <title>TailorLink | MBA Venture Report & Prototype</title>
+    <style>
+      :root {
+        --ink: #112018;
+        --muted: #5f6e64;
+        --paper: #f7f6f0;
+        --panel: #ffffff;
+        --line: #dfe4dc;
+        --forest: #164a34;
+        --forest-deep: #0d3022;
+        --mint: #d9efe0;
+        --lime: #b9e56d;
+        --sun: #ffcf62;
+        --peach: #f5ad88;
+        --red: #c65b4f;
+        --shadow: 0 20px 60px rgba(17, 32, 24, 0.1);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a { color: inherit; }
+      button, input, select { font: inherit; }
+      button { cursor: pointer; }
+      .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #bdf184;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+      .eyebrow.dark { color: var(--forest); }
+      .eyebrow.dark::before { background: var(--forest); }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 {
+        max-width: 820px;
+        margin-bottom: 22px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3.1rem, 8vw, 6.4rem);
+        font-weight: 500;
+        letter-spacing: -0.07em;
+        line-height: 0.93;
+      }
+      h2 {
+        max-width: 760px;
+        margin-bottom: 16px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        font-weight: 500;
+        letter-spacing: -0.055em;
+        line-height: 1;
+      }
+      h3 { font-size: 1.08rem; line-height: 1.2; }
+      .lede { max-width: 650px; color: #dce9df; font-size: clamp(1.05rem, 1.8vw, 1.28rem); }
+      .section { padding: 100px 0; }
+      .section-soft { background: #eef1eb; }
+      .section-dark { background: var(--forest-deep); color: #f7f6f0; }
+      .section-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 42px; }
+      .section-head p { max-width: 440px; margin: 0; color: var(--muted); }
+      .section-dark .section-head p { color: #c4d6ca; }
+
+      .topbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(255,255,255,.14); background: rgba(13,48,34,.92); backdrop-filter: blur(12px); }
+      .nav { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 18px; }
+      .brand { color: #fff; font-weight: 800; letter-spacing: -0.05em; text-decoration: none; font-size: 1.16rem; }
+      .brand span { color: var(--lime); }
+      .nav-links { display: flex; align-items: center; gap: 21px; }
+      .nav-links a { color: #dce9df; font-size: 0.85rem; font-weight: 650; text-decoration: none; }
+      .nav-links a:hover { color: var(--lime); }
+      .nav-cta, .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        border: 0;
+        border-radius: 999px;
+        padding: 0 18px;
+        background: var(--lime);
+        color: var(--forest-deep);
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .nav-cta:hover, .button:hover { transform: translateY(-1px); }
+      .button.ghost { background: transparent; border: 1px solid currentColor; color: inherit; }
+
+      .hero { overflow: hidden; padding: 78px 0 0; background: var(--forest-deep); color: #fff; }
+      .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 55px; align-items: end; }
+      .hero-copy { padding-bottom: 78px; }
+      .hero-art {
+        position: relative;
+        min-height: 560px;
+        border-radius: 28px 28px 0 0;
+        overflow: hidden;
+        background: linear-gradient(140deg, #d1ebd6 0%, #92cda2 52%, #457e5b 100%);
+      }
+      .hero-art::before, .hero-art::after { position: absolute; content: ""; border-radius: 50%; }
+      .hero-art::before { width: 420px; height: 420px; top: 40px; left: -130px; background: #eff7c4; }
+      .hero-art::after { width: 340px; height: 340px; bottom: -140px; right: -60px; background: var(--forest); }
+      .garment {
+        position: absolute;
+        z-index: 2;
+        width: 286px;
+        height: 332px;
+        left: 50%;
+        bottom: 50px;
+        transform: translateX(-50%);
+        border: 13px solid #e87d57;
+        border-radius: 54px 54px 28px 28px;
+        background: #fff2de;
+        box-shadow: 18px 20px 0 rgba(13,48,34,.18);
+      }
+      .garment::before {
+        content: "";
+        position: absolute;
+        width: 128px;
+        height: 92px;
+        left: 66px;
+        top: -58px;
+        border: 13px solid #e87d57;
+        border-bottom: 0;
+        border-radius: 80px 80px 0 0;
+        background: #92cda2;
+      }
+      .garment::after {
+        content: "✦";
+        position: absolute;
+        top: 116px;
+        left: 113px;
+        color: #e87d57;
+        font-size: 3.2rem;
+      }
+      .stitch { position: absolute; z-index: 3; color: var(--forest-deep); font-size: 4rem; font-weight: 800; transform: rotate(-20deg); }
+      .stitch.one { top: 84px; right: 54px; }
+      .stitch.two { bottom: 73px; left: 52px; transform: rotate(12deg); font-size: 3rem; }
+      .hero-stat {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: absolute;
+        z-index: 4;
+        right: 24px;
+        bottom: 24px;
+        width: 225px;
+        padding: 15px;
+        border: 1px solid rgba(255,255,255,.7);
+        border-radius: 16px;
+        background: rgba(255,255,255,.88);
+        color: var(--forest-deep);
+        box-shadow: var(--shadow);
+      }
+      .hero-stat strong { display: block; font-size: 1.2rem; }
+      .hero-stat small { color: #4f6256; line-height: 1.25; }
+      .round-icon { display: grid; width: 39px; height: 39px; place-items: center; flex: 0 0 auto; border-radius: 50%; background: var(--lime); font-weight: 900; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+      .hero-note { color: #99b3a2; font-size: .82rem; margin-top: 18px; }
+
+      .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: -33px; position: relative; z-index: 3; }
+      .metric { min-height: 162px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 10px 35px rgba(17,32,24,.06); }
+      .metric strong { display: block; margin-bottom: 9px; color: var(--forest); font-size: clamp(1.65rem, 3vw, 2.45rem); letter-spacing: -0.06em; }
+      .metric span { color: var(--muted); font-size: .87rem; line-height: 1.3; }
+
+      .report-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 22px; }
+      .paper-card { padding: 29px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+      .paper-card.tint { background: #dcebdc; border-color: #c5dec9; }
+      .paper-card.dark-tint { color: #f7f6f0; background: var(--forest); border-color: var(--forest); }
+      .paper-card p { color: var(--muted); }
+      .paper-card.dark-tint p { color: #c7d9cc; }
+      .callout { display: flex; gap: 14px; padding: 18px; border-left: 3px solid var(--forest); background: #f4f8f2; color: #34473b; font-size: .93rem; }
+      .callout strong { color: var(--forest); }
+      .objective-list { display: grid; gap: 13px; padding: 0; margin: 23px 0 0; list-style: none; }
+      .objective-list li { display: flex; gap: 11px; align-items: flex-start; }
+      .objective-list b { display: grid; width: 24px; height: 24px; place-items: center; flex: 0 0 auto; border-radius: 50%; background: var(--mint); color: var(--forest); font-size: .75rem; }
+
+      .market-layout { display: grid; grid-template-columns: .93fr 1.07fr; gap: 40px; align-items: start; }
+      .evidence-stack { display: grid; gap: 12px; }
+      .evidence { display: grid; grid-template-columns: 42px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+      .evidence:last-child { border-bottom: 0; }
+      .evidence .num { color: var(--forest); font-family: Georgia, serif; font-size: 1.65rem; line-height: 1; }
+      .evidence p { margin: 3px 0 0; color: var(--muted); font-size: .9rem; }
+      .tam-box { overflow: hidden; border-radius: 20px; background: var(--forest); color: #fff; }
+      .tam-title { padding: 27px 28px 0; }
+      .tam-title p { color: #c9dccd; margin-bottom: 0; }
+      .tam-stages { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 25px; }
+      .tam-stage { min-height: 198px; padding: 24px; border-top: 1px solid rgba(255,255,255,.2); border-right: 1px solid rgba(255,255,255,.2); }
+      .tam-stage:last-child { border-right: 0; }
+      .tam-stage span { display: block; color: #bce38a; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .tam-stage strong { display: block; margin: 15px 0 9px; font-family: Georgia, serif; font-size: 2rem; font-weight: 500; letter-spacing: -.05em; }
+      .tam-stage p { color: #c9dccd; font-size: .81rem; line-height: 1.35; }
+      .fineprint { margin: 16px 0 0; color: var(--muted); font-size: .77rem; }
+
+      .persona-grid, .model-grid, .risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+      .persona { position: relative; overflow: hidden; min-height: 263px; padding: 25px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+      .persona::before { content: ""; position: absolute; top: -40px; right: -30px; width: 115px; height: 115px; border-radius: 50%; background: var(--mint); }
+      .persona:nth-child(2)::before { background: #ffe6a9; }
+      .persona:nth-child(3)::before { background: #f8c9b3; }
+      .persona-icon { position: relative; z-index: 1; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 12px; background: var(--forest); color: #fff; font-size: 1.25rem; }
+      .persona h3 { margin: 26px 0 8px; }
+      .persona p { color: var(--muted); font-size: .9rem; }
+      .persona small { color: var(--forest); font-size: .76rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+
+      .competition { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+      .comp-row { display: grid; grid-template-columns: 1.1fr 1.35fr .8fr; gap: 18px; padding: 19px 22px; border-bottom: 1px solid var(--line); align-items: center; }
+      .comp-row:last-child { border-bottom: 0; }
+      .comp-row.header { padding-block: 13px; background: #eff3ed; color: var(--muted); font-size: .72rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+      .comp-name { font-weight: 800; }
+      .comp-row p { margin: 0; color: var(--muted); font-size: .88rem; }
+      .tag { display: inline-flex; width: max-content; border-radius: 99px; padding: 6px 10px; background: var(--mint); color: var(--forest); font-size: .7rem; font-weight: 850; text-transform: uppercase; letter-spacing: .06em; }
+      .tag.warn { background: #ffedbf; color: #855300; }
+      .tag.gray { background: #ebeeeb; color: #566459; }
+
+      .five-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+      .five { min-height: 214px; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+      .five .force { color: var(--lime); font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+      .five h3 { margin: 16px 0 8px; color: #fff; }
+      .five p { color: #bdd0c2; font-size: .82rem; }
+      .force-meter { display: flex; gap: 3px; margin-top: 17px; }
+      .force-meter i { width: 15px; height: 4px; background: rgba(255,255,255,.2); }
+      .force-meter i.on { background: var(--lime); }
+
+      .business-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; }
+      .journey { display: grid; gap: 0; }
+      .journey-step { display: grid; grid-template-columns: 42px 1fr; gap: 16px; position: relative; padding: 0 0 23px; }
+      .journey-step:not(:last-child)::after { content: ""; position: absolute; width: 1px; top: 43px; bottom: 0; left: 20px; background: #b9c9bb; }
+      .journey-step b { display: grid; z-index: 1; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--forest); color: #fff; }
+      .journey-step h3 { margin: 7px 0 5px; }
+      .journey-step p { margin: 0; color: var(--muted); font-size: .9rem; }
+      .model-grid { grid-template-columns: repeat(2, 1fr); }
+      .model-card { min-height: 203px; padding: 21px; border: 1px solid #bfd4c3; border-radius: 16px; background: #f6fbf5; }
+      .model-card h3 { margin: 17px 0 8px; }
+      .model-card p { margin: 0; color: var(--muted); font-size: .86rem; }
+      .model-label { color: var(--forest); font-size: .73rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+
+      .phase-track { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 0; padding: 12px 0 0; }
+      .phase { min-height: 208px; padding: 23px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+      .phase.highlight { border-color: var(--forest); background: var(--forest); color: #fff; }
+      .phase .phase-kicker { color: var(--forest); font-size: .72rem; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; }
+      .phase.highlight .phase-kicker { color: var(--lime); }
+      .phase h3 { margin: 14px 0 8px; }
+      .phase p { margin: 0; color: var(--muted); font-size: .86rem; }
+      .phase.highlight p { color: #cde0d0; }
+      .connector { width: 42px; height: 1px; background: #aebcb0; position: relative; }
+      .connector::after { content: ""; position: absolute; right: 0; top: -3px; border-left: 6px solid #aebcb0; border-top: 3px solid transparent; border-bottom: 3px solid transparent; }
+      .gate { margin-top: 21px; padding: 20px; border-radius: 14px; background: #fcefbf; color: #5d4711; }
+      .gate strong { display: block; margin-bottom: 5px; }
+
+      .financial-grid { display: grid; grid-template-columns: .93fr 1.07fr; gap: 26px; align-items: stretch; }
+      .calculator { padding: 25px; border-radius: 20px; background: #fff; color: var(--ink); }
+      .calculator h3 { margin-bottom: 5px; }
+      .calculator > p { color: var(--muted); font-size: .86rem; }
+      .mode-switch { display: flex; gap: 7px; margin: 20px 0 24px; }
+      .mode-switch button { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 11px 8px; background: #f8faf7; color: var(--muted); font-size: .83rem; font-weight: 800; }
+      .mode-switch button.active { border-color: var(--forest); background: var(--forest); color: #fff; }
+      .input-group { margin: 18px 0; }
+      .input-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: .86rem; font-weight: 700; }
+      .input-head output { color: var(--forest); font-variant-numeric: tabular-nums; }
+      input[type="range"] { width: 100%; accent-color: var(--forest); }
+      .calc-result { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 23px; }
+      .calc-result div { padding: 14px; border-radius: 12px; background: #eef5ed; }
+      .calc-result span { display: block; margin-bottom: 5px; color: var(--muted); font-size: .73rem; font-weight: 750; }
+      .calc-result strong { color: var(--forest); font-size: 1.3rem; letter-spacing: -.04em; }
+      .projection { display: flex; flex-direction: column; justify-content: space-between; padding: 30px; border: 1px solid rgba(255,255,255,.15); border-radius: 20px; background: rgba(255,255,255,.05); }
+      .projection p { color: #c6d9cb; }
+      .projection-table { margin: 21px 0; border-top: 1px solid rgba(255,255,255,.18); }
+      .proj-row { display: grid; grid-template-columns: 1fr .78fr 1fr .78fr; gap: 10px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.18); color: #d9e7db; font-size: .84rem; }
+      .proj-row.header { color: var(--lime); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      .projection strong { color: #fff; }
+      .projection small { color: #9cb3a1; }
+
+      .mvp-shell { display: grid; grid-template-columns: 1fr .88fr; overflow: hidden; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+      .booking { padding: 34px; }
+      .booking h3 { margin-bottom: 5px; font-size: 1.55rem; letter-spacing: -.04em; }
+      .booking > p { color: var(--muted); }
+      .form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      label { display: grid; gap: 7px; color: #3f5145; font-size: .78rem; font-weight: 800; }
+      select, input[type="text"] { width: 100%; min-height: 45px; border: 1px solid #cbd7cd; border-radius: 10px; padding: 0 12px; color: var(--ink); background: #fff; }
+      .check { display: flex; align-items: center; gap: 9px; margin: 20px 0; color: #3f5145; font-size: .87rem; font-weight: 650; }
+      .check input { width: 17px; height: 17px; accent-color: var(--forest); }
+      .booking-status { display: none; margin-top: 14px; color: var(--forest); font-size: .87rem; font-weight: 750; }
+      .quote { padding: 36px; background: var(--forest); color: #fff; }
+      .quote .quote-kicker { color: var(--lime); font-size: .72rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+      .quote-price { margin: 18px 0 4px; font-family: Georgia, serif; font-size: 5rem; font-weight: 500; letter-spacing: -.08em; line-height: 1; }
+      .quote p { color: #c7daca; }
+      .quote-list { display: grid; gap: 12px; margin-top: 28px; }
+      .quote-list div { display: flex; justify-content: space-between; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.17); color: #dce7de; font-size: .86rem; }
+      .quote-list b { color: #fff; }
+
+      .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .roadmap-item { min-height: 210px; padding: 22px; border-left: 2px solid var(--forest); background: #fff; }
+      .roadmap-item span { color: var(--forest); font-size: .75rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+      .roadmap-item h3 { margin: 18px 0 9px; }
+      .roadmap-item p { color: var(--muted); font-size: .86rem; }
+      .risk-grid { grid-template-columns: repeat(4, 1fr); }
+      .risk { padding: 20px; border-radius: 14px; background: #f4f6f2; }
+      .risk h3 { margin: 9px 0; }
+      .risk p { margin: 0; color: var(--muted); font-size: .84rem; }
+      .risk span { color: var(--red); font-size: .7rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+
+      .source-list { columns: 2; column-gap: 40px; padding-left: 0; list-style: none; }
+      .source-list li { break-inside: avoid; margin-bottom: 13px; color: #c6d8c9; font-size: .83rem; }
+      .source-list a { color: #dff6b7; }
+      footer { padding: 37px 0; background: #081e15; color: #c6d8c9; font-size: .83rem; }
+      .footer-row { display: flex; justify-content: space-between; gap: 18px; }
+
+      @media (max-width: 920px) {
+        .nav-links a { display: none; }
+        .hero-grid, .report-grid, .market-layout, .business-grid, .financial-grid, .mvp-shell { grid-template-columns: 1fr; }
+        .hero-copy { padding-bottom: 35px; }
+        .hero-art { min-height: 430px; }
+        .metric-grid { grid-template-columns: repeat(2, 1fr); margin-top: 20px; }
+        .five-grid { grid-template-columns: repeat(2, 1fr); }
+        .persona-grid { grid-template-columns: 1fr; }
+        .phase-track { grid-template-columns: 1fr; gap: 12px; }
+        .connector { display: none; }
+        .roadmap, .risk-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 620px) {
+        .wrap { width: min(100% - 28px, 1160px); }
+        .section { padding: 68px 0; }
+        .section-head { display: block; }
+        .section-head p { margin-top: 14px; }
+        .nav-cta { display: none; }
+        .hero { padding-top: 50px; }
+        .hero-art { min-height: 360px; }
+        .garment { width: 210px; height: 255px; bottom: 28px; border-width: 10px; }
+        .garment::before { left: 43px; width: 102px; height: 70px; top: -44px; border-width: 10px; }
+        .garment::after { top: 83px; left: 82px; font-size: 2.5rem; }
+        .hero-stat { right: 14px; bottom: 14px; width: 195px; }
+        .metric-grid, .model-grid, .roadmap, .risk-grid, .calc-result { grid-template-columns: 1fr; }
+        .tam-stages { grid-template-columns: 1fr; }
+        .tam-stage { min-height: auto; border-right: 0; }
+        .competition { overflow-x: auto; }
+        .comp-row { min-width: 600px; }
+        .five-grid { grid-template-columns: 1fr; }
+        .form-row { grid-template-columns: 1fr; }
+        .source-list { columns: 1; }
+        .footer-row { display: block; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav wrap" aria-label="Primary navigation">
+        <a class="brand" href="#top">Tailor<span>Link</span></a>
+        <div class="nav-links">
+          <a href="#market">Market</a>
+          <a href="#strategy">Strategy</a>
+          <a href="#financials">Financials</a>
+          <a href="#prototype">Prototype</a>
+        </div>
+        <a class="nav-cta" href="#prototype">Try booking demo</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">TailorLink</span>
+            <h1>Make clothing care as easy as delivery.</h1>
+            <p class="lede">
+              TailorLink is a vendor-first platform for doorstep clothing repairs and alterations—designed to grow into a quality-controlled tailoring hub once demand is proven.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#market">Read the venture report</a>
+              <a class="button ghost" href="#prototype">Explore the MVP</a>
+            </div>
+            <p class="hero-note">An academic concept and interactive prototype. Financial figures are illustrative assumptions, not investment advice.</p>
+          </div>
+          <div class="hero-art" aria-label="Illustration of a repaired garment">
+            <span class="stitch one">✦</span>
+            <span class="stitch two">⌁</span>
+            <div class="garment"></div>
+            <div class="hero-stat">
+              <span class="round-icon">↗</span>
+              <div><strong>Vendor → hub</strong><small>Asset-light launch, controlled quality at scale</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" aria-label="Venture snapshot">
+        <div class="metric-grid">
+          <article class="metric"><strong>$271.7B</strong><span>2024 U.S. apparel and services spend; the broader spending pool behind the opportunity.</span></article>
+          <article class="metric"><strong>$1.4–$5.4B</strong><span>Working annual TAM range for alterations and repair; transparent top-down estimate.</span></article>
+          <article class="metric"><strong>13,920</strong><span>U.S. employed tailors, dressmakers and custom sewers in 2025—an important supply constraint.</span></article>
+          <article class="metric"><strong>17.3%</strong><span>Online retail return rate in 2023, versus 10% for in-store purchases—fit creates value.</span></article>
+        </div>
+      </section>
+
+      <section class="section" id="report">
+        <div class="wrap">
+          <div class="section-head">
+            <div><span class="eyebrow dark">01 · Executive report</span><h2>Research problem, solution, and study objectives.</h2></div>
+            <p>This report assesses whether a digitally managed local-tailor network can solve the inconvenience and lack of transparency in clothing aftercare.</p>
+          </div>
+          <div class="report-grid">
+            <article class="paper-card">
+              <h3>Executive summary</h3>
+              <p>
+                Clothing repairs and alterations are necessary but still largely offline, local, and inconsistent. Customers face uncertain pricing, limited online discovery, inconvenient fitting, and long or unclear completion times. Meanwhile, retailers lose sales to fit uncertainty and returns.
+              </p>
+              <p>
+                TailorLink starts as a managed marketplace: customers or partner brands submit a request, a verified local tailor completes the job, and TailorLink manages intake, pickup, payment, tracking, customer support, and quality assurance. After repeatable demand and route density are demonstrated, the venture selectively opens a central tailoring hub for standard work.
+              </p>
+              <div class="callout"><div>✦</div><div><strong>Core thesis:</strong> The opportunity is not an “Uber for tailors.” It is a technology-enabled clothing-aftercare operating system that combines trusted demand, skilled production, and efficient local logistics.</div></div>
+            </article>
+            <article class="paper-card tint">
+              <h3>Research objectives</h3>
+              <ul class="objective-list">
+                <li><b>01</b><span>Measure the U.S. market opportunity and demand drivers for repair and alteration services.</span></li>
+                <li><b>02</b><span>Map direct, indirect, and benchmark competitors to identify a defensible market position.</span></li>
+                <li><b>03</b><span>Evaluate a vendor-network launch model versus a future owned tailoring hub.</span></li>
+                <li><b>04</b><span>Design a go-to-market plan, operating model, revenue streams, and project financial scenario.</span></li>
+                <li><b>05</b><span>Build an MVP interface that demonstrates booking, quotation, and order-flow logic.</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="market">
+        <div class="wrap">
+          <div class="section-head">
+            <div><span class="eyebrow dark">02 · Market opportunity</span><h2>A large spend pool, but a narrow operational wedge.</h2></div>
+            <p>The market is real, yet it should be sized conservatively and launched through high-value, repeatable use cases—not every alteration request.</p>
+          </div>
+          <div class="market-layout">
+            <div class="evidence-stack">
+              <article class="evidence"><div class="num">01</div><div><strong>Demand pool</strong><p>BLS reports $2,001 average annual apparel and services spend across 135.76 million U.S. consumer units in 2024.</p></div></article>
+              <article class="evidence"><div class="num">02</div><div><strong>Fit friction</strong><p>Online retail returns are materially higher than in-store returns; apparel brands can use alterations to preserve sales and reduce return pressure.</p></div></article>
+              <article class="evidence"><div class="num">03</div><div><strong>Supply scarcity</strong><p>The skilled workforce is contracting. Tailor quality, retention, and workload balancing are strategic assets—not interchangeable marketplace supply.</p></div></article>
+              <article class="evidence"><div class="num">04</div><div><strong>Circularity tailwind</strong><p>Repair supports longer garment use and offers a more credible sustainability story than simply adding pickup and delivery.</p></div></article>
+            </div>
+            <div>
+              <div class="tam-box">
+                <div class="tam-title"><h3>Transparent market-sizing model</h3><p>U.S. clothing alterations and repair, excluding bespoke clothing, shoe/bag restoration, and laundry.</p></div>
+                <div class="tam-stages">
+                  <div class="tam-stage"><span>Spend pool</span><strong>$271.7B</strong><p>2024 apparel and services consumer expenditure.</p></div>
+                  <div class="tam-stage"><span>Working TAM</span><strong>$1.4–$5.4B</strong><p>0.5%–2.0% of the spend pool, with $2.7B as a planning midpoint.</p></div>
+                  <div class="tam-stage"><span>Initial SOM</span><strong>Prove one city</strong><p>Focus on dense routes, $60+ baskets, repeat purchase, and partner volume before national expansion.</p></div>
+                </div>
+              </div>
+              <p class="fineprint">Sizing note: The TAM range is a project assumption derived from BLS spending data, not a published official alteration-market total. A commercial market page independently reports a similar $2.74B U.S. 2025 estimate, but its methodology is not publicly auditable.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div><span class="eyebrow dark">03 · Customer segments</span><h2>Start where urgency, value, and repeat demand meet.</h2></div>
+            <p>One generic consumer app is too broad. The first product should solve a specific high-value job for each segment.</p>
+          </div>
+          <div class="persona-grid">
+            <article class="persona"><div class="persona-icon">◒</div><h3>Busy professional</h3><p>Needs reliable repairs, hems, and fit adjustments without a separate trip to a tailor.</p><small>Priority offer · scheduled pickup + 3–5 day return</small></article>
+            <article class="persona"><div class="persona-icon">✦</div><h3>Event-driven buyer</h3><p>Has a wedding, interview, holiday, or formal occasion and is willing to pay for a clear, fast, trusted result.</p><small>Priority offer · limited express service</small></article>
+            <article class="persona"><div class="persona-icon">⌁</div><h3>Retail / resale partner</h3><p>Wants to convert fit anxiety into a retained sale, recover damaged inventory, or add circular aftercare.</p><small>Priority offer · white-label B2B2C workflow</small></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="competition">
+        <div class="wrap">
+          <div class="section-head">
+            <div><span class="eyebrow dark">04 · Competitive landscape</span><h2>There is competition—but no clear nationwide category winner.</h2></div>
+            <p>TailorLink competes first with local trusted providers, then with retailers and laundry platforms that own the customer relationship and logistics.</p>
+          </div>
+          <div class="competition" role="region" aria-label="Competition comparison">
+            <div class="comp-row header"><span>Competitor</span><span>Model and strength</span><span>Implication</span></div>
+            <div class="comp-row"><div class="comp-name">Independent tailors & dry cleaners</div><p>Local trust, fitting expertise, and lower fixed overhead; commonly lack modern discovery, transparent pricing, tracking, and consistent pickup.</p><span class="tag warn">Primary rival</span></div>
+            <div class="comp-row"><div class="comp-name">Nordstrom</div><p>Onsite alterations, express options, and basic repairs; a powerful trust benchmark but tied to store visit and retail ecosystem.</p><span class="tag gray">Retail incumbent</span></div>
+            <div class="comp-row"><div class="comp-name">Tailored Xpress (NYC)</div><p>Digital local tailoring with online booking, pickup/drop-off, and listed simple-alteration prices.</p><span class="tag">Direct local</span></div>
+            <div class="comp-row"><div class="comp-name">Tide Cleaners / Rinse</div><p>Established customer habits around garment pickup, delivery, tracking, and care; Tide advertises alterations.</p><span class="tag gray">Indirect / channel</span></div>
+            <div class="comp-row"><div class="comp-name">SOJO (UK)</div><p>Best global benchmark: customer service plus white-label, brand-partner repair and tailoring operations.</p><span class="tag">Model benchmark</span></div>
+            <div class="comp-row"><div class="comp-name">Air Tailor (US, inactive)</div><p>Important lesson: it shifted from direct consumer acquisition toward retailers; public investor information later listed it as inactive.</p><span class="tag warn">Cautionary case</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark">
+        <div class="wrap">
+          <div class="section-head">
+            <div><span class="eyebrow">05 · Porter’s five forces</span><h2>The structural challenge is supply quality and unit economics.</h2></div>
+            <p>High service complexity means the company must coordinate craft quality, reverse logistics, customer expectations, and partner incentives.</p>
+          </div>
+          <div class="five-grid">
+            <article class="five"><div class="force">Supplier power · high</div><h3>Skilled tailors are scarce.</h3><p>Verified specialists can choose local direct work, so quality vendors must receive fair economics and predictable volume.</p><div class="force-meter" aria-label="High"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></article>
+            <article class="five"><div class="force">Buyer power · medium</div><h3>Customers compare on price.</h3><p>Simple jobs are easy to price-shop; convenience, trust, guarantee, and speed differentiate the platform.</p><div class="force-meter" aria-label="Medium"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></article>
+            <article class="five"><div class="force">Rivalry · high</div><h3>Local competition is everywhere.</h3><p>The market is fragmented and quality varies. The platform must avoid competing only on price.</p><div class="force-meter" aria-label="High"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></article>
+            <article class="five"><div class="force">Substitutes · high</div><h3>DIY, replace, or return.</h3><p>Low-value garments may not be worth fixing, making $20 standalone jobs a poor fit for door-to-door logistics.</p><div class="force-meter" aria-label="High"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></article>
+            <article class="five"><div class="force">New entrants · medium</div><h3>Software is easy; operations are not.</h3><p>A new app can launch quickly, but a reputation for measurements, quality, and claims handling takes time to build.</p><div class="force-meter" aria-label="Medium"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="strategy">
+        <div class="wrap">
+          <div class="section-head">
+            <div><span class="eyebrow dark">06 · Business & operating model</span><h2>Launch as a managed network. Own production only when the data says so.</h2></div>
+            <p>Your vendor-first approach is correct. It reduces fixed costs and lets the company learn where demand, quality, and routes actually work.</p>
+          </div>
+          <div class="business-grid">
+            <article class="paper-card">
+              <h3>Customer-to-tailor operating flow</h3>
+              <div class="journey">
+                <div class="journey-step"><b>1</b><div><h3>Discover & quote</h3><p>Customer uploads garment photos, selects a service, receives a transparent estimate, and chooses standard or express timing.</p></div></div>
+                <div class="journey-step"><b>2</b><div><h3>Collect & inspect</h3><p>Scheduled route pickup or retail-store drop-off. Garment is tagged, photographed, and assessed for feasibility.</p></div></div>
+                <div class="journey-step"><b>3</b><div><h3>Match & make</h3><p>Order is assigned by skill, capacity, location, price band, and quality score. Complex fit work requires a fitting workflow.</p></div></div>
+                <div class="journey-step"><b>4</b><div><h3>QA & return</h3><p>Quality checklist, before/after evidence, payment capture, delivery tracking, and a clear rework/claims policy.</p></div></div>
+              </div>
+            </article>
+            <div class="model-grid">
+              <article class="model-card"><span class="model-label">Revenue</span><h3>Per-order service margin</h3><p>Customer pays for work, handling, delivery, and urgency. Tailor payout is set by task complexity and SLA.</p></article>
+              <article class="model-card"><span class="model-label">Revenue</span><h3>B2B platform fee</h3><p>Retailers and resale partners pay subscription, integration, or per-order workflow fees for white-label aftercare.</p></article>
+              <article class="model-card"><span class="model-label">Control</span><h3>Quality system</h3><p>Vendor verification, service catalog, image-based intake, standardized SLAs, rework tracking, and customer guarantees.</p></article>
+              <article class="model-card"><span class="model-label">Expansion</span><h3>Route density</h3><p>Cluster pickups by neighborhood and partner store. Only add zones where bookings can be batched profitably.</p></article>
+            </div>
+          </div>
+
+          <div class="phase-track" aria-label="Vendor to warehouse strategy">
+            <article class="phase"><span class="phase-kicker">Phase 1 · 0–12 months</span><h3>Managed vendor network</h3><p>Recruit 10–20 verified local tailors. Launch only repeatable services and operate within a few dense delivery zones.</p></article>
+            <span class="connector" aria-hidden="true"></span>
+            <article class="phase highlight"><span class="phase-kicker">Phase 2 · 12–24 months</span><h3>Hybrid hub & partner model</h3><p>Centralize intake, QA, and standard tasks; retain partners for specialist, overflow, and in-person fitting work.</p></article>
+            <span class="connector" aria-hidden="true"></span>
+            <article class="phase"><span class="phase-kicker">Phase 3 · 24+ months</span><h3>Owned tailoring warehouse</h3><p>Open only if standardized capacity, route density, and recurring B2B demand justify lease, staffing, equipment, and manager costs.</p></article>
+          </div>
+          <div class="gate"><strong>Warehouse decision gate:</strong> move beyond the vendor network only after at least 6 months of stable high-volume standard jobs, positive contribution margin after delivery, repeatable quality, and committed partner demand. Keep specialty alterations with expert vendors.</div>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="financials">
+        <div class="wrap">
+          <div class="section-head">
+            <div><span class="eyebrow">07 · Financial model</span><h2>Test the economics before funding a warehouse.</h2></div>
+            <p>Use this interactive scenario model to understand which variables make or break the concept. These are project assumptions, not forecasts.</p>
+          </div>
+          <div class="financial-grid">
+            <article class="calculator" aria-label="Unit economics calculator">
+              <h3>Unit economics simulator</h3>
+              <p>Change the assumptions. The model compares a vendor network with a future owned hub.</p>
+              <div class="mode-switch" role="group" aria-label="Operating model"><button id="vendorMode" class="active" type="button">Vendor network</button><button id="hubMode" type="button">Owned hub</button></div>
+              <div class="input-group"><div class="input-head"><label for="aov">Average order value</label><output id="aovOut">$78</output></div><input id="aov" type="range" min="45" max="140" value="78" step="1" /></div>
+              <div class="input-group"><div class="input-head"><label for="orders">Monthly orders</label><output id="ordersOut">600</output></div><input id="orders" type="range" min="100" max="3000" value="600" step="50" /></div>
+              <div class="input-group"><div class="input-head"><label for="production">Production share of order</label><output id="productionOut">54%</output></div><input id="production" type="range" min="30" max="70" value="54" step="1" /></div>
+              <div class="input-group"><div class="input-head"><label for="logistics">Pickup & delivery cost/order</label><output id="logisticsOut">$13</output></div><input id="logistics" type="range" min="6" max="28" value="13" step="1" /></div>
+              <div class="calc-result">
+                <div><span>Contribution / order</span><strong id="contributionOut">$17.40</strong></div>
+                <div><span>Monthly contribution</span><strong id="monthlyOut">$10,440</strong></div>
+                <div><span>Illustrative fixed costs</span><strong id="fixedOut">$15,000</strong></div>
+                <div><span>Break-even monthly orders</span><strong id="breakevenOut">862</strong></div>
+              </div>
+            </article>
+            <article class="projection">
+              <div>
+                <span class="eyebrow">Illustrative 3-year plan</span>
+                <h3>Build a city-level service business before seeking national scale.</h3>
+                <p>Assumes a vendor-first launch, a 28–30% effective platform/handling share of GMV, and growing B2B partner fees. It is intentionally conservative on demand.</p>
+              </div>
+              <div class="projection-table" role="table" aria-label="Illustrative three year financial plan">
+                <div class="proj-row header" role="row"><span>Year</span><span>Cities</span><span>GMV</span><span>Revenue</span></div>
+                <div class="proj-row" role="row"><strong>Year 1</strong><span>1</span><span>$0.45M</span><span>$0.16M</span></div>
+                <div class="proj-row" role="row"><strong>Year 2</strong><span>3</span><span>$1.87M</span><span>$0.64M</span></div>
+                <div class="proj-row" role="row"><strong>Year 3</strong><span>6</span><span>$5.90M</span><span>$2.07M</span></div>
+              </div>
+              <small>Revenue includes projected B2B platform fees. Gross merchandise value (GMV) is not company revenue. Validate all inputs through an actual city pilot.</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="prototype">
+        <div class="wrap">
+          <div class="section-head">
+            <div><span class="eyebrow dark">08 · MVP web application</span><h2>A simple booking journey proves the customer experience.</h2></div>
+            <p>This functional concept screen demonstrates the first digital touchpoint: clear service selection, pickup timing, and an upfront estimate.</p>
+          </div>
+          <div class="mvp-shell">
+            <form class="booking" id="bookingForm">
+              <h3>Book clothing care</h3>
+              <p>Tell us what needs attention. Your final price is confirmed after inspection.</p>
+              <div class="form-row">
+                <label>Service<select id="service"><option value="24">Hemming</option><option value="30">Waist or taper adjustment</option><option value="35">Zipper replacement</option><option value="18">Button, seam, or minor repair</option><option value="55">Dress or formalwear adjustment</option></select></label>
+                <label>Turnaround<select id="speed"><option value="1">Standard · 3–5 days</option><option value="1.35">Priority · 48 hours</option><option value="1.7">Urgent · subject to availability</option></select></label>
+              </div>
+              <div class="form-row" style="margin-top:12px">
+                <label>Pickup location<input id="pickupLocation" type="text" placeholder="Home, office, or partner store" required /></label>
+                <label>Garment type<input id="garmentType" type="text" placeholder="e.g., trousers or dress" required /></label>
+              </div>
+              <label class="check"><input id="pickup" type="checkbox" checked /> Add scheduled doorstep pickup and return</label>
+              <button class="button" type="submit">Request this service</button>
+              <div class="booking-status" id="bookingStatus" role="status"></div>
+            </form>
+            <aside class="quote" aria-live="polite">
+              <span class="quote-kicker">Your estimated price</span>
+              <div class="quote-price" id="quotePrice">$34</div>
+              <p id="quoteCopy">Hemming with scheduled pickup and return.</p>
+              <div class="quote-list"><div><span>Service</span><b id="quoteService">Hemming</b></div><div><span>Timing</span><b id="quoteSpeed">Standard</b></div><div><span>Final confirmation</span><b>After inspection</b></div></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft">
+        <div class="wrap">
+          <div class="section-head">
+            <div><span class="eyebrow dark">09 · Implementation plan</span><h2>Validate before scaling.</h2></div>
+            <p>The project should be assessed as a staged experiment, with customer evidence and unit economics carrying more weight than downloads or social reach.</p>
+          </div>
+          <div class="roadmap">
+            <article class="roadmap-item"><span>Weeks 1–4</span><h3>Discover</h3><p>Interview 20 potential customers, 10 tailors, and 5 retail/dry-cleaning partners. Test service categories and price tolerance.</p></article>
+            <article class="roadmap-item"><span>Weeks 5–8</span><h3>Design</h3><p>Onboard 10–20 vendors, define inspection and claims SOPs, and create service catalog, price bands, and quality rubric.</p></article>
+            <article class="roadmap-item"><span>Weeks 9–12</span><h3>Pilot</h3><p>Operate in 1–2 dense zones with scheduled route windows. Aim for 100–150 completed orders and documented rework reasons.</p></article>
+            <article class="roadmap-item"><span>Months 4–12</span><h3>Partner & iterate</h3><p>Win 2–3 B2B partners, add store drop-off, bundle services, and expand only after contribution margin is positive.</p></article>
+          </div>
+
+          <div class="section-head" style="margin-top:78px"><div><span class="eyebrow dark">10 · Risk management</span><h2>Manage the risks that could break the model.</h2></div></div>
+          <div class="risk-grid">
+            <article class="risk"><span>Quality risk</span><h3>Bad alteration or lost garment</h3><p>Use intake photos, tagging, vendor certification, caps on declared value, rework policy, and insurance.</p></article>
+            <article class="risk"><span>Economics risk</span><h3>Low-value orders lose money</h3><p>Set minimum basket or pickup fee, bundle multiple garments, and batch delivery routes by zone.</p></article>
+            <article class="risk"><span>Supply risk</span><h3>Not enough expert tailors</h3><p>Offer predictable work, fair payouts, skill-based matching, and training/quality feedback—not a race to the bottom.</p></article>
+            <article class="risk"><span>Demand risk</span><h3>High customer acquisition cost</h3><p>Lead with retailer, resale, hotel, uniform, and dry-cleaning partnerships that already have trusted demand.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="sources">
+        <div class="wrap">
+          <div class="section-head">
+            <div><span class="eyebrow">Research sources & methodology</span><h2>Use transparent evidence—and label assumptions clearly.</h2></div>
+            <p>Public evidence supports the market direction. Primary field research should validate city-level demand, price, quality, and vendor availability before presenting a final investment case.</p>
+          </div>
+          <ul class="source-list">
+            <li><a href="https://www.bls.gov/news.release/cesan.nr0.htm" target="_blank" rel="noreferrer">U.S. Bureau of Labor Statistics, Consumer Expenditures—2024</a> — $2,001 apparel and services spend per consumer unit; 135.76M consumer units.</li>
+            <li><a href="https://www.bls.gov/news.release/ocwage.htm" target="_blank" rel="noreferrer">U.S. Bureau of Labor Statistics, Occupational Employment and Wages—2025</a> — 13,920 tailors, dressmakers and custom sewers in employer establishments.</li>
+            <li><a href="https://www.bls.gov/oes/2019/may/oes516052.htm" target="_blank" rel="noreferrer">U.S. Bureau of Labor Statistics, May 2019 OEWS</a> — historical employment comparison for the tailoring occupation.</li>
+            <li><a href="https://nrf.com/blog/going-circular-future-retail-returns-and-reverse-logistics" target="_blank" rel="noreferrer">National Retail Federation, Going Circular</a> — 2023 online return rate of 17.3% versus 10% in-store.</li>
+            <li><a href="https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/textiles-material-specific-data" target="_blank" rel="noreferrer">U.S. Environmental Protection Agency, Textiles</a> — 17M tons of textile generation in 2018 and a 13% clothing/footwear recycling rate.</li>
+            <li><a href="https://www.nordstrom.com/browse/services/alterations" target="_blank" rel="noreferrer">Nordstrom Alterations Services</a> — retailer-operated onsite tailoring, repair and express options.</li>
+            <li><a href="https://www.tailoredxpress.com/" target="_blank" rel="noreferrer">Tailored Xpress</a> — NYC local digital tailoring example with pickup/drop-off and published starting prices.</li>
+            <li><a href="https://sojo.uk/" target="_blank" rel="noreferrer">SOJO</a> — UK brand-partner and consumer clothing-aftercare benchmark.</li>
+            <li><a href="https://www.retailtouchpoints.com/features/air-tailor-sews-up-apparel-alteration-deals-with-brick-and-mortar-retailers/19409/" target="_blank" rel="noreferrer">Retail TouchPoints, Air Tailor case</a> — consumer-acquisition challenge and retailer pivot.</li>
+            <li><a href="https://backstagecapital.com/headliners/air-tailor/" target="_blank" rel="noreferrer">Backstage Capital, Air Tailor</a> — publicly lists the company as no longer active.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-row"><span><strong>TailorLink</strong> · MBA final-year project concept</span><span>Prepared for strategic analysis, prototype demonstration, and academic discussion.</span></div>
+    </footer>
+
+    <script>
+      const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+      const currencyDecimal = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const calculator = {
+        mode: 'vendor',
+        aov: document.getElementById('aov'),
+        orders: document.getElementById('orders'),
+        production: document.getElementById('production'),
+        logistics: document.getElementById('logistics'),
+        aovOut: document.getElementById('aovOut'),
+        ordersOut: document.getElementById('ordersOut'),
+        productionOut: document.getElementById('productionOut'),
+        logisticsOut: document.getElementById('logisticsOut'),
+        contributionOut: document.getElementById('contributionOut'),
+        monthlyOut: document.getElementById('monthlyOut'),
+        fixedOut: document.getElementById('fixedOut'),
+        breakevenOut: document.getElementById('breakevenOut'),
+        vendorMode: document.getElementById('vendorMode'),
+        hubMode: document.getElementById('hubMode')
+      };
+
+      function updateEconomics() {
+        const aov = Number(calculator.aov.value);
+        const orders = Number(calculator.orders.value);
+        const productionShare = Number(calculator.production.value) / 100;
+        const logistics = Number(calculator.logistics.value);
+        const otherCost = calculator.mode === 'vendor' ? 5.5 : 6.5;
+        const fixedCost = calculator.mode === 'vendor' ? 15000 : 30000;
+        const contribution = aov - (aov * productionShare) - logistics - otherCost;
+        const monthly = contribution * orders;
+        const breakEven = contribution > 0 ? Math.ceil(fixedCost / contribution) : 0;
+        calculator.aovOut.textContent = currency.format(aov);
+        calculator.ordersOut.textContent = orders.toLocaleString('en-US');
+        calculator.productionOut.textContent = `${Math.round(productionShare * 100)}%`;
+        calculator.logisticsOut.textContent = currency.format(logistics);
+        calculator.contributionOut.textContent = currencyDecimal.format(contribution);
+        calculator.monthlyOut.textContent = currency.format(monthly);
+        calculator.fixedOut.textContent = currency.format(fixedCost);
+        calculator.breakevenOut.textContent = breakEven ? breakEven.toLocaleString('en-US') : 'N/A';
+      }
+
+      function chooseMode(mode) {
+        calculator.mode = mode;
+        const isVendor = mode === 'vendor';
+        calculator.vendorMode.classList.toggle('active', isVendor);
+        calculator.hubMode.classList.toggle('active', !isVendor);
+        calculator.production.value = isVendor ? 54 : 42;
+        calculator.logistics.value = isVendor ? 13 : 12;
+        updateEconomics();
+      }
+
+      [calculator.aov, calculator.orders, calculator.production, calculator.logistics].forEach(input => input.addEventListener('input', updateEconomics));
+      calculator.vendorMode.addEventListener('click', () => chooseMode('vendor'));
+      calculator.hubMode.addEventListener('click', () => chooseMode('hub'));
+      updateEconomics();
+
+      const service = document.getElementById('service');
+      const speed = document.getElementById('speed');
+      const pickup = document.getElementById('pickup');
+      const quotePrice = document.getElementById('quotePrice');
+      const quoteCopy = document.getElementById('quoteCopy');
+      const quoteService = document.getElementById('quoteService');
+      const quoteSpeed = document.getElementById('quoteSpeed');
+      const bookingForm = document.getElementById('bookingForm');
+      const bookingStatus = document.getElementById('bookingStatus');
+
+      function updateQuote() {
+        const base = Number(service.value);
+        const multiplier = Number(speed.value);
+        const pickupFee = pickup.checked ? 10 : 0;
+        const price = Math.round(base * multiplier + pickupFee);
+        const serviceName = service.options[service.selectedIndex].text;
+        const speedName = speed.options[speed.selectedIndex].text.split('·')[0].trim();
+        quotePrice.textContent = currency.format(price);
+        quoteCopy.textContent = `${serviceName} with ${pickup.checked ? 'scheduled pickup and return' : 'partner-store drop-off'}.`;
+        quoteService.textContent = serviceName;
+        quoteSpeed.textContent = speedName;
+      }
+
+      [service, speed, pickup].forEach(input => input.addEventListener('change', updateQuote));
+      bookingForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        const submitButton = bookingForm.querySelector('button[type="submit"]');
+        const payload = {
+          service: service.options[service.selectedIndex].text,
+          turnaround: speed.options[speed.selectedIndex].text,
+          pickupRequired: pickup.checked,
+          pickupLocation: document.getElementById('pickupLocation').value.trim(),
+          garmentType: document.getElementById('garmentType').value.trim(),
+          estimatedPrice: Number(quotePrice.textContent.replace(/[^0-9]/g, ''))
+        };
+        submitButton.disabled = true;
+        submitButton.textContent = 'Saving request…';
+        bookingStatus.style.display = 'none';
+        try {
+          const response = await fetch('/api/bookings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to save request.');
+          bookingStatus.textContent = `Request ${result.booking.id} saved. Status: ${result.booking.status}.`;
+          bookingForm.reset();
+          pickup.checked = true;
+          updateQuote();
+        } catch (error) {
+          bookingStatus.textContent = `${error.message} Start the local TailorLink server to save requests.`;
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = 'Request this service';
+          bookingStatus.style.display = 'block';
+        }
+      });
+      updateQuote();
+    </script>
+  </body>
+</html>
